@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { motion, useAnimationFrame, useMotionValue, useScroll, useSpring, useTransform, useVelocity } from 'framer-motion';
 
-const items = ['Gated Villas', 'Open Plots', 'Aushapur', 'Peerzadiguda', 'Bacharam', 'Bandaraviryal', 'Since 2015'];
+const items = ['Gated Villas', 'Open Plots', 'Aushapur', 'Peerzadiguda', 'Bacharam', 'Bandaraviryala', 'Since 2015'];
 
 /** Auto-scrolling marquee that speeds up, reverses and skews with page scroll velocity. */
 export default function Ribbon() {

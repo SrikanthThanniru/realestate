@@ -1,55 +1,43 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { projects, projectImages, type ProjectStatus } from './data';
+import { projects, featuredDetails } from './data';
+import ProjectVisual from './ProjectVisual';
 import { useProjectModal } from './ProjectModal';
 
-const featured = ['Spanesta', 'Spalena WavOn', 'Sparkle Heaven', 'Sparrows Vipasa', 'Spalena', 'Sparrows Flivora']
-  .map((n) => projects.find((p) => p.name === n)!)
-  .filter(Boolean);
+const featured = featuredDetails.map((f) => ({ ...f, p: projects.find((x) => x.name === f.name)! }));
 
-const tone: Record<ProjectStatus, string> = {
-  'On-going': 'bg-brass text-ink',
-  Upcoming: 'bg-ivory text-ink',
-  Completed: 'bg-ink/70 text-ivory backdrop-blur',
-};
-
-function Card({ p, i }: { p: (typeof featured)[number]; i: number }) {
+function Card({ f, i }: { f: (typeof featured)[number]; i: number }) {
   const open = useProjectModal();
   return (
     <article
-      onClick={() => open(p.name)}
-      onKeyDown={(e) => e.key === 'Enter' && open(p.name)}
+      onClick={() => open(f.name)}
+      onKeyDown={(e) => e.key === 'Enter' && open(f.name)}
       role="button"
       tabIndex={0}
       data-cursor
       data-label="View"
-      className="group relative cursor-pointer h-[68vh] min-h-[440px] w-[min(82vw,560px)] shrink-0 snap-center overflow-hidden rounded-[1.75rem] bg-night lg:w-[min(36vw,560px)]">
-      <Image
-        src={projectImages[p.name]}
-        alt={`${p.name}, ${p.location}`}
-        fill
-        sizes="(min-width:1024px) 36vw, 82vw"
-        className="object-cover transition-transform duration-[1400ms] ease-smooth group-hover:scale-110"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
-      <span className={`absolute left-5 top-5 rounded-full px-4 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] ${tone[p.status]}`}>
-        {p.status}
-      </span>
-      <span className="absolute right-6 top-4 font-display text-6xl font-light text-ivory/30">0{i + 1}</span>
-      <div className="absolute inset-x-0 bottom-0 p-7 text-ivory">
-        <p className="text-[0.7rem] uppercase tracking-[0.22em] text-brass">
-          {p.location} · {p.category}
-        </p>
-        <h3 className="mt-2 font-display text-4xl font-light">{p.name}</h3>
-        <div className="mt-5 flex items-center justify-between border-t border-white/20 pt-4 text-sm">
-          <span className="text-ivory/70">{p.priceNow ? `From ${p.priceNow}` : 'Launching soon'}</span>
-          <span className="font-semibold text-brass transition-transform duration-300 group-hover:translate-x-1">
-            View details →
-          </span>
-        </div>
+      className="group relative flex h-[calc(100svh-11.5rem)] max-h-[700px] min-h-[500px] flex-col w-[min(86vw,580px)] shrink-0 cursor-pointer snap-center overflow-hidden rounded-[1.75rem] border border-white/10 bg-night lg:w-[min(38vw,580px)]">
+      <div className="relative h-[36%] shrink-0 overflow-hidden">
+        <ProjectVisual name={f.name} sizes="(min-width:1024px) 38vw, 86vw" className="transition-transform duration-[1400ms] ease-smooth group-hover:scale-105" />
+        <span className="absolute right-5 top-3 font-display text-5xl font-light text-ink/25">0{i + 1}</span>
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col p-6 text-ivory">
+        <p className="text-[0.7rem] uppercase tracking-[0.2em] text-brass">{f.tagline}</p>
+        <h3 className="mt-1.5 font-display text-3xl font-light">{f.name}</h3>
+        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ivory/70">{f.summary}</p>
+        <dl className="mt-4 grid grid-cols-2 gap-x-5 gap-y-2.5 border-t border-white/20 pt-3.5 text-xs">
+          {f.specs.slice(0, 4).map(([k, v]) => (
+            <div key={k}>
+              <dt className="uppercase tracking-[0.16em] text-ivory/45">{k}</dt>
+              <dd className="mt-0.5 text-sm text-ivory">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <span className="mt-auto inline-block pt-3 font-semibold text-brass transition-transform duration-300 group-hover:translate-x-1">
+          {f.cta} →
+        </span>
       </div>
     </article>
   );
@@ -58,13 +46,12 @@ function Card({ p, i }: { p: (typeof featured)[number]; i: number }) {
 function Heading() {
   return (
     <div className="shrink-0 pr-6 lg:w-[min(30vw,460px)]">
-      <span className="eyebrow eyebrow-light">Featured communities</span>
+      <span className="eyebrow eyebrow-light">Our Projects</span>
       <h2 className="mt-5 font-display text-[clamp(2.4rem,5vw,4.6rem)] font-light leading-[1.02] text-ivory">
-        Spaces designed for <span className="italic text-brass">living well.</span>
+        Explore Our Residential Projects <span className="italic text-brass">in Hyderabad</span>
       </h2>
       <p className="mt-6 max-w-sm text-ivory/65">
-        From delivered landmarks to launches in progress — scroll to walk through our flagship communities.
-      </p>
+        Looking for a villa with private amenities or a residential plot to build your dream home? Explore our current developments and find a property that suits your plans.</p>
     </div>
   );
 }
@@ -95,14 +82,15 @@ export default function ProjectsPinned() {
     <section id="projects" className="bg-night text-ivory">
       {/* Desktop: pinned horizontal journey */}
       <div ref={ref} className="relative hidden lg:block" style={{ height: `calc(100vh + ${dist}px)` }}>
-        <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
+        <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pb-14 pt-24">
           <motion.div ref={track} style={{ x }} className="flex items-center gap-8 pl-12 pr-24 xl:pl-[6vw]">
             <Heading />
-            {featured.map((p, i) => (
-              <Card key={p.name} p={p} i={i} />
+            {featured.map((f, i) => (
+              <Card key={f.name} f={f} i={i} />
             ))}
+          <a href="#portfolio" className="mr-8 shrink-0 self-center whitespace-nowrap rounded-full bg-brass px-8 py-4 text-[0.75rem] font-bold uppercase tracking-[0.16em] text-ink">View All Projects →</a>
           </motion.div>
-          <div className="absolute inset-x-12 bottom-10 h-px bg-white/15 xl:inset-x-[6vw]">
+          <div className="absolute inset-x-12 bottom-8 h-px bg-white/15 xl:inset-x-[6vw]">
             <motion.div style={{ scaleX: bar }} className="h-px origin-left bg-brass" />
           </div>
         </div>
@@ -112,9 +100,10 @@ export default function ProjectsPinned() {
       <div className="px-5 py-20 sm:px-8 lg:hidden">
         <Heading />
         <div className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 sm:-mx-8 sm:px-8">
-          {featured.map((p, i) => (
-            <Card key={p.name} p={p} i={i} />
-          ))}
+          {featured.map((f, i) => (
+              <Card key={f.name} f={f} i={i} />
+            ))}
+        <a href="#portfolio" className="mt-8 inline-block rounded-full bg-brass px-8 py-4 text-[0.75rem] font-bold uppercase tracking-[0.16em] text-ink">View All Projects →</a>
         </div>
       </div>
     </section>

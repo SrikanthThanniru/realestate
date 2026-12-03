@@ -2,20 +2,10 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { locations, projects, nearby } from './data';
+import { locations, projects, nearby, locationCards } from './data';
 
-const W = 800;
-const H = 520;
-const lats = locations.map((l) => l.lat);
-const lngs = locations.map((l) => l.lng);
-const [minLat, maxLat, minLng, maxLng] = [Math.min(...lats), Math.max(...lats), Math.min(...lngs), Math.max(...lngs)];
-
-const pts = locations.map((l) => ({
-  ...l,
-  x: 190 + ((l.lng - minLng) / (maxLng - minLng)) * 540,
-  y: 80 + ((maxLat - l.lat) / (maxLat - minLat)) * 360,
-}));
-const city = { x: 50, y: 250 };
+const pts = locations;
+const embed = (lat: number, lng: number) => `https://www.google.com/maps?q=${lat},${lng}&z=14&hl=en&output=embed`;
 
 export default function Footprint() {
   const [active, setActive] = useState(pts[0].name);
@@ -24,50 +14,58 @@ export default function Footprint() {
   return (
     <section id="footprint" className="grain relative overflow-hidden bg-ink px-5 py-28 text-ivory sm:px-8 lg:px-12 lg:py-36">
       <div className="mx-auto grid max-w-[1300px] gap-14 lg:grid-cols-[1.35fr_1fr] lg:items-center">
-        <div className="relative rounded-[2rem] border border-white/10 bg-night p-2 sm:p-4">
-          <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Schematic map of project locations east of Hyderabad">
-            {[70, 140, 210, 280, 350, 420, 490, 560, 630, 700].map((r) => (
-              <circle key={r} cx={city.x} cy={city.y} r={r} fill="none" stroke="rgba(244,239,230,.07)" />
-            ))}
-            <text x={city.x} y={city.y - 14} fill="#d4a259" fontSize="12" letterSpacing="3">CITY</text>
-            <circle cx={city.x} cy={city.y} r="5" fill="#d4a259" />
-
+        <div className="rounded-[2rem] border border-white/10 bg-night p-2 sm:p-3">
+          <p className="flex items-center gap-2 px-3 pt-3 text-xs text-ivory/60 sm:px-4">
+            <span aria-hidden className="text-brass">📍</span>
+            Select a location below to view it on the map
+          </p>
+          <div className="flex flex-wrap gap-2 p-2 sm:p-3" role="tablist" aria-label="Project locations">
             {pts.map((p) => (
-              <motion.path
-                key={p.name + 'l'}
-                d={`M${city.x},${city.y} Q${(city.x + p.x) / 2},${Math.min(city.y, p.y) - 70} ${p.x},${p.y}`}
-                fill="none"
-                stroke={p.name === active ? '#d4a259' : 'rgba(244,239,230,.22)'}
-                strokeWidth={p.name === active ? 1.6 : 1}
-                strokeDasharray="5 6"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.6, ease: 'easeOut' }}
-              />
+              <button
+                key={p.name}
+                role="tab"
+                aria-selected={p.name === active}
+                onClick={() => setActive(p.name)}
+                className={`rounded-full px-4 py-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 ${
+                  p.name === active ? 'bg-brass text-ink' : 'border border-white/15 text-ivory/70 hover:border-brass hover:text-ivory'
+                }`}
+              >
+                {p.name}
+              </button>
             ))}
-
-            {pts.map((p) => {
-              const on = p.name === active;
-              return (
-                <g key={p.name} onClick={() => setActive(p.name)} onMouseEnter={() => setActive(p.name)} className="cursor-pointer" tabIndex={0} role="button" aria-label={p.name} onKeyDown={(e) => e.key === 'Enter' && setActive(p.name)}>
-                  {on && <circle cx={p.x} cy={p.y} r="12" fill="#d4a259" className="animate-pulseRing" style={{ transformOrigin: `${p.x}px ${p.y}px` }} />}
-                  <circle cx={p.x} cy={p.y} r={on ? 11 : 8} fill={on ? '#d4a259' : '#f4efe6'} stroke="#0a0e13" strokeWidth="3" />
-                  <text x={p.x} y={p.y + 30} textAnchor="middle" fontSize="14" fill={on ? '#d4a259' : '#f4efe6'} fontWeight="600">
-                    {p.name}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
-          <p className="px-4 pb-2 text-[0.65rem] uppercase tracking-[0.2em] text-ivory/40">Schematic — not to scale</p>
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-ink sm:aspect-[16/11]">
+            <iframe
+              key={sel.name}
+              title={`Map of ${sel.name}`}
+              src={embed(sel.lat, sel.lng)}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="absolute inset-0 h-full w-full border-0"
+              allowFullScreen
+            />
+          </div>
+          <div className="flex items-center justify-between gap-4 px-3 py-3 text-xs text-ivory/55">
+            <span>
+              Showing <b className="font-semibold text-ivory">{sel.name}</b> · {sel.projectNames.length} project{sel.projectNames.length > 1 ? 's' : ''}
+            </span>
+            <a href={sel.mapsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-brass">
+              Open in Google Maps ↗
+            </a>
+          </div>
         </div>
 
         <div>
-          <span className="eyebrow eyebrow-light">Our footprint</span>
+          <span className="eyebrow eyebrow-light">Find Us Across Hyderabad</span>
           <h2 className="mt-5 font-display text-[clamp(2.2rem,4.6vw,4rem)] font-light leading-[1.02]">
-            Rooted where <span className="italic text-brass">Hyderabad grows.</span>
+            Explore Our Project <span className="italic text-brass">Locations in Hyderabad</span>
           </h2>
+          <p className="mt-6 leading-relaxed text-ivory/65">
+            Location is an important part of choosing a property. Access to roads, schools, hospitals and workplaces can make a difference to everyday convenience.
+          </p>
+          <p className="mt-3 leading-relaxed text-ivory/65">
+            Sri Jagathswapna has residential developments in Bacharam, Aushapur, Bandaraviryala and Peerzadiguda.
+          </p>
 
           <AnimatePresence mode="wait">
             <motion.div
@@ -105,6 +103,15 @@ export default function Footprint() {
             ))}
           </div>
         </div>
+      </div>
+      <div className="mx-auto mt-20 grid max-w-[1300px] gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {locationCards.map((c) => (
+          <div key={c.name} className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+            <h3 className="font-display text-2xl font-light">{c.name}</h3>
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-ivory/65">{c.d}</p>
+            <a href={c.href} className="mt-5 text-sm font-semibold text-brass">{c.cta} →</a>
+          </div>
+        ))}
       </div>
     </section>
   );

@@ -7,13 +7,15 @@ import Manifesto from '@/components/Manifesto';
 import ProjectsPinned from '@/components/ProjectsPinned';
 import PortfolioIndex from '@/components/PortfolioIndex';
 import Footprint from '@/components/Footprint';
-import Appreciation from '@/components/Appreciation';
-import Pillars from '@/components/Pillars';
 import ProcessFaq from '@/components/ProcessFaq';
+import Testimonials from '@/components/Testimonials';
+import WhatSetsApart from '@/components/WhatSetsApart';
+import LifestyleAmenities from '@/components/LifestyleAmenities';
+import PaymentPlans from '@/components/PaymentPlans';
+import CompletedProjects from '@/components/CompletedProjects';
+import Gallery from '@/components/Gallery';
 import Contact from '@/components/Contact';
 import FloatingActions from '@/components/FloatingActions';
-import DayNight from '@/components/DayNight';
-import Calculator from '@/components/Calculator';
 import EmiCalculator from '@/components/EmiCalculator';
 import ProjectModalProvider from '@/components/ProjectModal';
 
@@ -27,14 +29,16 @@ export default function Page() {
       <Hero />
       <Ribbon />
       <Manifesto />
+      <Testimonials />
       <ProjectsPinned />
-      <PortfolioIndex />
-      <DayNight />
-      <Footprint />
-      <Appreciation />
-      <Calculator />
+      <WhatSetsApart />
+      <LifestyleAmenities />
+      <PaymentPlans />
       <EmiCalculator />
-      <Pillars />
+      <Footprint />
+      <CompletedProjects />
+      <PortfolioIndex />
+      <Gallery />
       <ProcessFaq />
       <Contact />
       <FloatingActions />

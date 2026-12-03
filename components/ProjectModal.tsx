@@ -3,17 +3,19 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
-import { projects, projectImages, locations } from './data';
+import { projects, projectMedia, locations } from './data';
 
 type P = (typeof projects)[number];
 const Ctx = createContext<(name: string) => void>(() => {});
 export const useProjectModal = () => useContext(Ctx);
 
 const num = (s?: string) => (s ? Number(s.replace(/[^\d]/g, '')) : 0);
-const gallery = ['/villas/villa-1.png', '/villas/villa-2.png', '/villas/villa-3.png', '/villas/villa-4.png', '/villas/villa-5.png'];
+const kindLabel = { photo: 'Photo', plan: 'Layout', logo: 'Logo' } as const;
 
 function Modal({ p, onClose }: { p: P; onClose: () => void }) {
-  const [img, setImg] = useState(projectImages[p.name]);
+  const media = projectMedia(p.name);
+  const [sel, setSel] = useState(0);
+  const cur = media[sel];
   const loc = locations.find((l) => l.name === p.location);
   const growth = p.priceFrom && p.priceNow ? Math.round(((num(p.priceNow) - num(p.priceFrom)) / num(p.priceFrom)) * 100) : null;
   const others = loc?.projectNames.filter((n) => n !== p.name) ?? [];
@@ -64,23 +66,28 @@ function Modal({ p, onClose }: { p: P; onClose: () => void }) {
         <div className="bg-ink">
           <div className="relative aspect-[4/3] lg:aspect-auto lg:h-[min(70svh,640px)]">
             <AnimatePresence mode="wait">
-              <motion.div key={img} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                <Image src={img} alt={`${p.name} render`} fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" priority />
-              </motion.div>
+              {cur && (
+                <motion.div key={cur.src} className={`absolute inset-0 ${cur.kind === 'photo' ? 'bg-ink' : cur.kind === 'plan' ? 'bg-white' : 'bg-ivory'}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+                  <Image src={cur.src} alt={`${p.name} ${kindLabel[cur.kind].toLowerCase()}`} fill sizes="(min-width:1024px) 55vw, 100vw" className={cur.kind === 'photo' ? 'object-cover' : cur.kind === 'plan' ? 'object-contain p-2' : 'object-contain p-[10%]'} priority />
+                </motion.div>
+              )}
             </AnimatePresence>
           </div>
-          <div className="flex gap-2 overflow-x-auto p-3">
-            {gallery.map((g) => (
-              <button
-                key={g}
-                onClick={() => setImg(g)}
-                aria-label="Show image"
-                className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg ring-2 transition ${img === g ? 'ring-brass' : 'ring-transparent opacity-60 hover:opacity-100'}`}
-              >
-                <Image src={g} alt="" fill sizes="96px" className="object-cover" />
-              </button>
-            ))}
-          </div>
+          {media.length > 1 && (
+            <div className="flex gap-2 overflow-x-auto p-3">
+              {media.map((g, i) => (
+                <button
+                  key={g.src}
+                  onClick={() => setSel(i)}
+                  aria-label={`Show ${kindLabel[g.kind].toLowerCase()}`}
+                  className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg ring-2 transition ${g.kind === 'photo' ? 'bg-ink' : g.kind === 'plan' ? 'bg-white' : 'bg-ivory'} ${sel === i ? 'ring-brass' : 'ring-transparent opacity-60 hover:opacity-100'}`}
+                >
+                  <Image src={g.src} alt="" fill sizes="96px" className={g.kind === 'photo' ? 'object-cover' : 'object-contain p-1'} />
+                  <span className="absolute bottom-0 left-0 bg-ink/70 px-1.5 py-0.5 text-[0.55rem] uppercase tracking-wider text-ivory">{kindLabel[g.kind]}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col p-7 sm:p-10 lg:max-h-[min(70svh,640px)] lg:overflow-y-auto">
@@ -114,7 +121,7 @@ function Modal({ p, onClose }: { p: P; onClose: () => void }) {
               </a>
             )}
           </div>
-          <p className="mt-4 text-[0.68rem] text-stone">Representative imagery. Details are indicative — confirm with our sales team.</p>
+          <p className="mt-4 text-[0.68rem] text-stone">Details are indicative — confirm with our sales team.</p>
         </div>
       </motion.div>
     </motion.div>
