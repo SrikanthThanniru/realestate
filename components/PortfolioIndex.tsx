@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
-import { projects, projectImages, type ProjectStatus } from './data';
+import { projects, type ProjectStatus } from './data';
+import ProjectVisual from './ProjectVisual';
 import { useProjectModal } from './ProjectModal';
 
 const tabs: ('All' | ProjectStatus)[] = ['All', 'On-going', 'Upcoming', 'Completed'];
@@ -114,7 +114,7 @@ export default function PortfolioIndex() {
             transition={{ duration: 0.25 }}
             className="pointer-events-none fixed left-0 top-0 z-50 hidden h-60 w-80 overflow-hidden rounded-2xl shadow-2xl lg:block"
           >
-            <Image src={projectImages[hover]} alt="" fill sizes="320px" className="object-cover" />
+            <ProjectVisual name={hover} sizes="320px" />
           </motion.div>
         )}
       </AnimatePresence>

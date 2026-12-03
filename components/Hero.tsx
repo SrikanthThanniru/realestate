@@ -46,7 +46,7 @@ export default function Hero() {
       className="grain relative h-[100svh] min-h-[680px] overflow-hidden bg-ink text-ivory"
     >
       <motion.div style={{ y, scale }} className="absolute inset-0">
-        <Image src="/villas/villa-1.png" alt="Night view of a Sri Jagathswapna luxury villa community" fill priority sizes="100vw" className="object-cover object-[50%_60%]" />
+        <Image src="/projects/sparkle-inara/villas.jpg" alt="Villas at Sparkle Inara, a Sri Jagathswapna community in Aushapur" fill priority sizes="100vw" className="object-cover object-[50%_45%]" />
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/60" />
       <Particles />
@@ -61,13 +61,13 @@ export default function Hero() {
           transition={{ duration: 1, ease, delay: START }}
           className="eyebrow eyebrow-light mb-6"
         >
-          Gated-community villas &amp; open plots · Hyderabad
+          Real Estate Developers in Hyderabad
         </motion.p>
 
-        <h1 className="font-display text-[clamp(2.8rem,9.5vw,9rem)] font-light leading-[0.95] tracking-tight">
-          <Line delay={0}>Building Dreams,</Line>
+        <h1 className="font-display text-[clamp(2.8rem,8vw,7.5rem)] font-light leading-[0.95] tracking-tight">
+          <Line delay={0}>Find a Home</Line>
           <Line delay={0.12}>
-            <span className="shimmer italic">Creating</span> Legacies.
+            That <span className="shimmer italic">Feels</span> Right
           </Line>
         </h1>
 
@@ -76,10 +76,11 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: START + 0.6 }}
-            className="max-w-md text-[0.95rem] leading-relaxed text-ivory/75"
+            className="max-w-xl text-[0.95rem] leading-relaxed text-ivory/75"
           >
-            A decade of trust, transparency and timely delivery — over 20 projects and 3,000 units across
-            Hyderabad’s fastest-growing corridors.
+            Sri Jagathswapna develops villas, gated communities and residential plots across Hyderabad. Our
+            projects combine practical layouts, quality construction and amenities that make everyday living
+            comfortable.
           </motion.p>
 
           <motion.div
@@ -90,12 +91,12 @@ export default function Hero() {
           >
             <Magnetic>
               <a href="#projects" className="block rounded-full bg-brass px-8 py-4 text-[0.75rem] font-bold uppercase tracking-[0.16em] text-ink">
-                Explore projects
+                View Our Projects
               </a>
             </Magnetic>
             <Magnetic>
               <a href="#contact" className="block rounded-full border border-white/30 px-8 py-4 text-[0.75rem] font-bold uppercase tracking-[0.16em] transition-colors hover:bg-white/10">
-                Book a site visit
+                Book a Site Visit
               </a>
             </Magnetic>
             <span className="ml-2 hidden animate-floatY text-[0.65rem] uppercase tracking-[0.3em] text-ivory/50 lg:inline">Scroll ↓</span>
