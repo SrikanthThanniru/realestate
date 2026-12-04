@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRouter } from 'next/navigation';
+import { motion,useScroll, useTransform } from 'framer-motion';
 import { projects, featuredDetails } from './data';
 import ProjectVisual from './ProjectVisual';
 import { useProjectModal } from './ProjectModal';
@@ -9,7 +10,10 @@ import { useProjectModal } from './ProjectModal';
 const featured = featuredDetails.map((f) => ({ ...f, p: projects.find((x) => x.name === f.name)! }));
 
 function Card({ f, i }: { f: (typeof featured)[number]; i: number }) {
-  const open = useProjectModal();
+  const openModal = useProjectModal();
+  const router = useRouter();
+  const pages: Record<string, string> = { Spanesta: '/spanesta', 'Sparkle Haven': '/sparkle-haven' };
+  const open = (n: string) => (pages[n] ? router.push(pages[n]) : openModal(n));
   return (
     <article
       onClick={() => open(f.name)}
@@ -21,7 +25,6 @@ function Card({ f, i }: { f: (typeof featured)[number]; i: number }) {
       className="group relative flex h-[calc(100svh-11.5rem)] max-h-[700px] min-h-[500px] flex-col w-[min(86vw,580px)] shrink-0 cursor-pointer snap-center overflow-hidden rounded-[1.75rem] border border-white/10 bg-night lg:w-[min(38vw,580px)]">
       <div className="relative h-[36%] shrink-0 overflow-hidden">
         <ProjectVisual name={f.name} sizes="(min-width:1024px) 38vw, 86vw" className="transition-transform duration-[1400ms] ease-smooth group-hover:scale-105" />
-        <span className="absolute right-5 top-3 font-display text-5xl font-light text-ink/25">0{i + 1}</span>
       </div>
       <div className="flex min-h-0 flex-1 flex-col p-6 text-ivory">
         <p className="text-[0.7rem] uppercase tracking-[0.2em] text-brass">{f.tagline}</p>
