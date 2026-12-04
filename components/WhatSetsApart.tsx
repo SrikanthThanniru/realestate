@@ -34,7 +34,6 @@ export default function WhatSetsApart() {
             >
               <Image src={c.img} alt="" fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover opacity-60 transition-all duration-[1400ms] ease-smooth group-hover:scale-110 group-hover:opacity-80" />
               <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
-              <span className="absolute left-6 top-4 font-display text-6xl font-light text-brass/80">0{i + 1}</span>
               <div className="absolute inset-x-0 bottom-0 p-7">
                 <h3 className="font-display text-2xl font-light">{c.t}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ivory/70">{c.d}</p>
