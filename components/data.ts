@@ -192,20 +192,26 @@ export const completedProjects = [
   { name: 'Sparkle Inara', location: 'Aushapur, Hyderabad', year: '2021', type: 'Villas' },
 ];
 
-export const earlierPlotted = [
-  ['Sparkle County', 'Aushapur', '2015'],
-  ['Sparkle Abode', 'Aushapur', '2016'],
-  ['Sparkle Meadows', 'Aushapur', '2017'],
-  ['Sparkle Abode Extension', 'Aushapur', '2017'],
-  ['Sparkle Ipsum', 'Aushapur', '2017'],
-  ['Sparkle Capitaro', 'Aushapur', '2020'],
-  ['Sparkle Capitaro Extension', 'Aushapur', '2020'],
-  ['Sparkle Zion', 'Aushapur', '2020'],
-  ['Sparkle Nestila', 'Aushapur', '2022'],
-  ['Space Valley Canaan', 'Bibinagar', '2019'],
-  ['Spalena', 'Bandaraviryala', '2020'],
-  ['Sparrows', 'Bandaraviryala', '2021'],
-  ['Sparrows Flivora', 'Bandaraviryala', '2023'],
+export type EarlierProject = {
+  name: string; location: string; layoutYear: number; year: string;
+  startPrice: number; currentPrice: number; map: string; lp: string; acres: number | null;
+};
+
+export const earlierPlotted: EarlierProject[] = [
+  { name: 'Sparkle County', location: 'Aushapur', layoutYear: 2014, year: '2015', startPrice: 3200, currentPrice: 15500, map: 'https://maps.app.goo.gl/AFm9Q4vgpmo21tVF6', lp: '04/LO/Plg/HMDA/2013', acres: 18 },
+  { name: 'Sparkle Abode', location: 'Aushapur', layoutYear: 2014, year: '2016', startPrice: 4000, currentPrice: 15500, map: 'https://maps.app.goo.gl/PTwFZpF1KeEJyyxC7', lp: '02/LO/Plg/HMDA/2014', acres: 26 },
+  { name: 'Sparkle Meadows', location: 'Aushapur', layoutYear: 2016, year: '2017', startPrice: 5000, currentPrice: 15500, map: 'https://maps.app.goo.gl/TGLzgDF6dRixZMyH9', lp: '23/LO/Plg/HMDA/2016', acres: 42 },
+  { name: 'Sparkle Abode Extension', location: 'Aushapur', layoutYear: 2016, year: '2017', startPrice: 4200, currentPrice: 15500, map: 'https://maps.app.goo.gl/sKYpXP3ZndEQi74o6', lp: '300594/LO/Plg/HMDA/2016', acres: 6 },
+  { name: 'Sparkle Ipsum', location: 'Aushapur', layoutYear: 2016, year: '2017', startPrice: 5000, currentPrice: 15500, map: 'https://maps.app.goo.gl/zDjj49k88AwduMcX8', lp: '000016/LO/Plg/HMDA/2017', acres: 13 },
+  { name: 'Sparkle Capitaro', location: 'Aushapur', layoutYear: 2018, year: '2020', startPrice: 6200, currentPrice: 15500, map: 'https://maps.app.goo.gl/Xo3BQTMivaT4ePpY6', lp: '000139/LO/Plg/HMDA/2018', acres: 60 },
+  { name: 'Sparkle Capitaro Extension', location: 'Aushapur', layoutYear: 2019, year: '2020', startPrice: 6200, currentPrice: 15500, map: 'https://maps.app.goo.gl/uYTEjsbZsLH3ZyeV8', lp: '000206/LO/Plg/HMDA/2019', acres: 4 },
+  { name: 'Sparkle Zion', location: 'Aushapur', layoutYear: 2019, year: '2020', startPrice: 9666, currentPrice: 15500, map: 'https://maps.app.goo.gl/TGLzgDF6dRixZMyH9', lp: '000093/LO/Plg/HMDA/2019', acres: 12 },
+  { name: 'Sparkle Nestila', location: 'Aushapur', layoutYear: 2020, year: '2022', startPrice: 11000, currentPrice: 15500, map: 'https://maps.app.goo.gl/TXuWDUWdpMnQfLNt8', lp: '000097/LO/Plg/HMDA/2020', acres: 6 },
+  { name: 'Space Valley Canaan', location: 'Bibinagar', layoutYear: 2017, year: '2019', startPrice: 5500, currentPrice: 10000, map: 'https://maps.app.goo.gl/UUXziS9UJjG2FYrf6', lp: '000029/LO/Plg/HMDA/2017', acres: 10 },
+  { name: 'Sparrows', location: 'Bandaraviryala', layoutYear: 2018, year: '2020', startPrice: 14500, currentPrice: 22000, map: 'https://maps.app.goo.gl/KMrfVizQeRDt3c3r8', lp: '32/LO/Plg/HMDA/2018', acres: 29 },
+  { name: 'Sparrows Flivora', location: 'Bandaraviryala', layoutYear: 2019, year: '2021', startPrice: 15500, currentPrice: 22000, map: 'https://maps.app.goo.gl/tphM97iVYAgkdQxW7', lp: '000292/LO/Plg/HMDA/2019', acres: 16 },
+  { name: 'Spalena', location: 'Bandaraviryala', layoutYear: 2021, year: '2023', startPrice: 16500, currentPrice: 22000, map: 'https://maps.app.goo.gl/167GiJqZP6ir9hEK8', lp: '000072/LO/Plg/HMDA/2021', acres: 46 },
+  { name: 'Spalena WavOn', location: 'Bandaraviryala', layoutYear: 2021, year: 'On-Going', startPrice: 18500, currentPrice: 22000, map: 'https://maps.app.goo.gl/167GiJqZP6ir9hEK8', lp: '', acres: null },
 ];
 
 // ---- Project media (supplied by the client; nothing here is a placeholder) ----
