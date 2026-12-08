@@ -160,7 +160,7 @@ export const differentiators = [
   { t: 'Practical Home Designs', d: 'Layouts and interiors are planned to make the best use of available space, with room for everyday activities and family privacy.', img: '/home/home-designs.jpg' },
   { t: 'Open and Green Spaces', d: 'Landscaped gardens and outdoor areas that provide space to relax, walk and spend time outdoors.', img: '/home/green-space.jpg' },
   { t: 'Amenities for Everyday Living', d: 'Selected projects offer swimming pools, clubhouses, fitness facilities and recreational spaces within the community.', img: '/home/amenities.jpg' },
-  { t: 'Focus on Construction Quality', d: 'Attention to structural planning, material selection and construction standards throughout the development process.', img: '/projects/sparkle-inara/gate.jpg' },
+  { t: 'Focus on Construction Quality', d: 'Attention to structural planning, material selection and construction standards throughout the development process.', img: '/home/construction-quality.jpg' },
   { t: 'Convenient Project Locations', d: 'Residential developments with access to important roads, schools, healthcare facilities, employment hubs and daily essentials.', img: '/home/location.jpg' },
   { t: 'Support Throughout Your Buying Journey', d: 'Our team assists prospective homeowners with project information, property details and the next steps involved in purchasing a home.', img: '/home/support.jpg' },
 ];
