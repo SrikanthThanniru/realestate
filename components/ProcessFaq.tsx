@@ -12,8 +12,8 @@ const steps = [
 ];
 
 const faqs = [
-  { q: 'What types of properties does Sri Jagathswapna develop?', a: 'Sri Jagathswapna develops luxury villas, gated villa communities and residential plotted developments. Our portfolio includes projects such as Spanesta, Sparkle Haven, Spanzilla and Spalena WavOn across Hyderabad and surrounding locations.' },
-  { q: 'Where are your residential projects located?', a: 'Our projects are located in Bacharam, Aushapur, Bandaraviryala and Peerzadiguda. Spanesta is in Bacharam, Sparkle Haven is in Aushapur, Spanzilla is in Peerzadiguda and Spalena WavOn is in Bandaraviryala.' },
+  { q: 'What types of properties does Sri Jagathswapna develop?', a: 'Sri Jagathswapna develops luxury villas, gated villa communities and residential plotted developments. Our portfolio includes projects such as Sparkle Haven, Spanesta, Spanzilla and Spalena WavOn across Hyderabad and surrounding locations.' },
+  { q: 'Where are your residential projects located?', a: 'Our projects are located in Aushapur, Bacharam, Bandaraviryala and Peerzadiguda. Sparkle Haven is in Aushapur, Spanesta is in Bacharam, Spanzilla is in Peerzadiguda and Spalena WavOn is in Bandaraviryala.' },
   { q: 'Do your villas come with private swimming pools?', a: 'Spanesta offers individual private swimming pools with every 3 BHK villa. Amenities and features vary across our other developments. You can check the respective project pages for details.' },
   { q: 'Are 4 BHK triplex villas available in Hyderabad?', a: 'Yes. Sparkle Haven in Aushapur offers 4 BHK triplex villas with a home theatre. The project also features clubhouse facilities, landscaped gardens and recreational amenities.' },
   { q: 'What amenities are available in your villa communities?', a: 'Amenities vary by project. Selected developments include swimming pools, clubhouses, gyms, landscaped gardens, children’s play areas, indoor games and multipurpose halls. Visit the individual project pages for complete details.' },

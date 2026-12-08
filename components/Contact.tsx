@@ -101,7 +101,7 @@ export default function Contact() {
                   <label className="sr-only" htmlFor="project">Interested project</label>
                   <select id="project" name="project" value={project} onChange={(e) => setProject(e.target.value)} className={`${input} [&>option]:text-ink`}>
                     <option value="">Interested project</option>
-                    {['Spanesta', 'Sparkle Haven', 'Spalena WavOn', 'Other Projects'].map((n) => (
+                    {['Sparkle Haven', 'Spanesta', 'Spalena WavOn', 'Other Projects'].map((n) => (
                       <option key={n} value={n}>{n}</option>
                     ))}
                   </select>
@@ -142,7 +142,7 @@ export default function Contact() {
           <div>
             <p className="text-[0.68rem] uppercase tracking-[0.24em] text-brass">Our Projects</p>
             <ul className="mt-4 space-y-2 text-sm text-ivory/70">
-              {['Spanesta', 'Sparkle Haven', 'Spalena WavOn', 'Spanzilla'].map((n) => (
+              {['Sparkle Haven', 'Spanesta', 'Spalena WavOn', 'Spanzilla'].map((n) => (
                 <li key={n}><a href="#projects" className="transition-colors hover:text-brass">{n}</a></li>
               ))}
             </ul>

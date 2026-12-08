@@ -23,9 +23,9 @@ export const projects: {
   { name: 'Sparkle Inara', location: 'Aushapur', status: 'Completed', category: 'Villas', year: '2021', priceFrom: '₹4,450/sft', priceNow: '₹7,000/sft' },
   { name: 'Sparrows Flivora', location: 'Bandaraviryala', status: 'Completed', category: 'Villas', year: '2021', priceFrom: '₹15,500/sft', priceNow: '₹22,000/sft' },
   { name: 'Spalena', location: 'Bandaraviryala', status: 'Completed', category: 'Villas', year: '2023', priceFrom: '₹16,500/sft', priceNow: '₹22,000/sft' },
+  { name: 'Sparkle Haven', location: 'Aushapur', status: 'Upcoming', category: 'Villas' },
   { name: 'Spanesta', location: 'Bacharam', status: 'On-going', category: 'Villas', priceNow: '₹7,099/sft' },
   { name: 'Spalena WavOn', location: 'Bandaraviryala', status: 'On-going', category: 'Villas', priceFrom: '₹18,500/sft', priceNow: '₹22,000/sft' },
-  { name: 'Sparkle Haven', location: 'Aushapur', status: 'Upcoming', category: 'Villas' },
   { name: 'Sparrows Vipasa', location: 'Aushapur', status: 'Upcoming', category: 'Villas' },
 ];
 
@@ -104,22 +104,6 @@ export const navLinks = [
 // ---- Homepage copy (from "Homepage Content" document) --------------------
 export const featuredDetails = [
   {
-    name: 'Spanesta',
-    tagline: 'Luxury 3 BHK Villas with Private Swimming Pools in Bacharam',
-    summary:
-      'A 21-acre villa community in Bacharam, featuring 222 individual villas. Each 3 BHK villa comes with a private swimming pool, spacious interiors and access to community amenities.',
-    specs: [
-      ['Location', 'Bacharam, East Hyderabad'],
-      ['Project Area', '21 Acres'],
-      ['Total Villas', '222'],
-      ['Configuration', '3 BHK · 2,800 sq. ft.'],
-      ['Private Pool', 'Every Villa'],
-    ] as [string, string][],
-    amenities:
-      'Clubhouse, swimming pools, tennis court, cricket nets, children’s play area, jogging track, cycling track, indoor and outdoor gyms, yoga facilities, mini theatre and banquet hall.',
-    cta: 'Explore Spanesta',
-  },
-  {
     name: 'Sparkle Haven',
     tagline: '4 BHK Triplex Villas in Aushapur, Hyderabad',
     summary:
@@ -143,6 +127,22 @@ export const featuredDetails = [
     cta: 'Explore Sparkle Haven',
   },
   {
+    name: 'Spanesta',
+    tagline: 'Luxury 3 BHK Villas with Private Swimming Pools in Bacharam',
+    summary:
+      'A 21-acre villa community in Bacharam, featuring 222 individual villas. Each 3 BHK villa comes with a private swimming pool, spacious interiors and access to community amenities.',
+    specs: [
+      ['Location', 'Bacharam, East Hyderabad'],
+      ['Project Area', '21 Acres'],
+      ['Total Villas', '222'],
+      ['Configuration', '3 BHK · 2,800 sq. ft.'],
+      ['Private Pool', 'Every Villa'],
+    ] as [string, string][],
+    amenities:
+      'Clubhouse, swimming pools, tennis court, cricket nets, children’s play area, jogging track, cycling track, indoor and outdoor gyms, yoga facilities, mini theatre and banquet hall.',
+    cta: 'Explore Spanesta',
+  },
+  {
     name: 'Spalena WavOn',
     tagline: 'Residential Plots in Bandaraviryala',
     summary:
@@ -157,12 +157,12 @@ export const featuredDetails = [
 ];
 
 export const differentiators = [
-  { t: 'Practical Home Designs', d: 'Layouts and interiors are planned to make the best use of available space, with room for everyday activities and family privacy.', img: '/projects/sparkle-inara/villas.jpg' },
-  { t: 'Open and Green Spaces', d: 'Landscaped gardens and outdoor areas that provide space to relax, walk and spend time outdoors.', img: '/projects/sparrows/site.jpg' },
-  { t: 'Amenities for Everyday Living', d: 'Selected projects offer swimming pools, clubhouses, fitness facilities and recreational spaces within the community.', img: '/projects/spalena/entrance.jpg' },
+  { t: 'Practical Home Designs', d: 'Layouts and interiors are planned to make the best use of available space, with room for everyday activities and family privacy.', img: '/home/home-designs.jpg' },
+  { t: 'Open and Green Spaces', d: 'Landscaped gardens and outdoor areas that provide space to relax, walk and spend time outdoors.', img: '/home/green-space.jpg' },
+  { t: 'Amenities for Everyday Living', d: 'Selected projects offer swimming pools, clubhouses, fitness facilities and recreational spaces within the community.', img: '/home/amenities.jpg' },
   { t: 'Focus on Construction Quality', d: 'Attention to structural planning, material selection and construction standards throughout the development process.', img: '/projects/sparkle-inara/gate.jpg' },
-  { t: 'Convenient Project Locations', d: 'Residential developments with access to important roads, schools, healthcare facilities, employment hubs and daily essentials.', img: '/projects/sparrows-flivora/site.jpg' },
-  { t: 'Support Throughout Your Buying Journey', d: 'Our team assists prospective homeowners with project information, property details and the next steps involved in purchasing a home.', img: '/projects/spalena/layout.jpg' },
+  { t: 'Convenient Project Locations', d: 'Residential developments with access to important roads, schools, healthcare facilities, employment hubs and daily essentials.', img: '/home/location.jpg' },
+  { t: 'Support Throughout Your Buying Journey', d: 'Our team assists prospective homeowners with project information, property details and the next steps involved in purchasing a home.', img: '/home/support.jpg' },
 ];
 
 export const lifestyle = [
