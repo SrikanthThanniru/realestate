@@ -46,7 +46,7 @@ export default function Hero() {
       className="grain relative h-[100svh] min-h-[680px] overflow-hidden bg-ink text-ivory"
     >
       <motion.div style={{ y, scale }} className="absolute inset-0">
-        <Image src="/projects/sparkle-inara/villas.jpg" alt="Villas at Sparkle Inara, a Sri Jagathswapna community in Aushapur" fill priority sizes="100vw" className="object-cover object-[50%_45%]" />
+        <Image src="/home/banner.png" alt="A couple looking at villas under construction in a Sri Jagathswapna community" fill priority sizes="100vw" className="object-cover object-[60%_50%]" />
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/60" />
       <Particles />
