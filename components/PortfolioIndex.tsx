@@ -2,11 +2,61 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
-import { projects, type ProjectStatus } from './data';
+import { projects, earlierPlotted, type ProjectStatus } from './data';
 import ProjectVisual from './ProjectVisual';
 import { useProjectModal } from './ProjectModal';
 
 const tabs: ('All' | ProjectStatus)[] = ['All', 'On-going', 'Upcoming', 'Completed'];
+
+const sft = (n: number) => '₹' + n.toLocaleString('en-IN') + '/sft';
+
+type Row = {
+  name: string;
+  location: string;
+  status: ProjectStatus;
+  year?: string;
+  priceFrom?: string;
+  priceNow?: string;
+  /** Has a detail modal (only projects in `projects` do). */
+  openable: boolean;
+  lp?: string;
+  acres?: number | null;
+  layoutYear?: number;
+  map?: string;
+};
+
+// One list: the main projects, enriched with plotted-layout details where the
+// names match, followed by the earlier plotted developments not already listed.
+const rows: Row[] = [
+  ...projects.map((p) => {
+    const e = earlierPlotted.find((x) => x.name === p.name);
+    return { ...p, openable: true, lp: e?.lp, acres: e?.acres, layoutYear: e?.layoutYear, map: e?.map };
+  }),
+  ...earlierPlotted
+    .filter((e) => !projects.some((p) => p.name === e.name))
+    .map((e) => ({
+      name: e.name,
+      location: e.location,
+      status: (e.year === 'On-Going' ? 'On-going' : 'Completed') as ProjectStatus,
+      year: e.year === 'On-Going' ? undefined : e.year,
+      priceFrom: sft(e.startPrice),
+      priceNow: sft(e.currentPrice),
+      openable: false,
+      lp: e.lp,
+      acres: e.acres,
+      layoutYear: e.layoutYear,
+      map: e.map,
+    })),
+];
+
+const details = (p: Row) =>
+  [
+    p.lp && `LP No. ${p.lp}`,
+    p.acres && `${p.acres} acres`,
+    p.layoutYear && `Layout approved ${p.layoutYear}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
 export default function PortfolioIndex() {
   const [tab, setTab] = useState<(typeof tabs)[number]>('All');
@@ -18,7 +68,7 @@ export default function PortfolioIndex() {
   const sx = useSpring(mx, { stiffness: 220, damping: 26 });
   const sy = useSpring(my, { stiffness: 220, damping: 26 });
 
-  const list = projects.filter((p) => tab === 'All' || p.status === tab);
+  const list = rows.filter((p) => tab === 'All' || p.status === tab);
 
   return (
     <section
@@ -36,6 +86,7 @@ export default function PortfolioIndex() {
             <h2 className="mt-5 font-display text-[clamp(2.2rem,5vw,4.2rem)] font-light leading-none">
               Every project, <span className="italic text-brassdeep">one index.</span>
             </h2>
+            <p className="mt-4 text-sm text-stone">Villas and plotted developments · launch price → current price (2024), per sq. ft.</p>
           </div>
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter by status">
             {tabs.map((t) => (
@@ -60,18 +111,42 @@ export default function PortfolioIndex() {
               key={p.name}
               onMouseEnter={() => setHover(p.name)}
               onMouseLeave={() => setHover(null)}
-              onClick={() => openProject(p.name)}
-              onKeyDown={(e) => e.key === 'Enter' && openProject(p.name)}
-              role="button"
-              tabIndex={0}
-              data-cursor
-              data-label="Open"
-              className="group grid cursor-pointer grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 gap-y-1 border-b border-line py-6 transition-all duration-500 ease-smooth hover:bg-ivory hover:pl-4 sm:grid-cols-[3rem_1.4fr_1fr_1fr_auto] sm:gap-x-6"
+              {...(p.openable
+                ? {
+                    onClick: () => openProject(p.name),
+                    onKeyDown: (e: React.KeyboardEvent) => e.key === 'Enter' && openProject(p.name),
+                    role: 'button',
+                    tabIndex: 0,
+                    'data-cursor': true,
+                    'data-label': 'Open',
+                  }
+                : {})}
+              className={`group grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 gap-y-1 border-b border-line py-6 transition-all duration-500 ease-smooth hover:bg-ivory hover:pl-4 sm:grid-cols-[3rem_1.4fr_1fr_1fr_auto] sm:gap-x-6 ${
+                p.openable ? 'cursor-pointer' : ''
+              }`}
             >
               <span className="text-xs tabular-nums text-stone">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="font-display text-[clamp(1.4rem,3vw,2.4rem)] font-light transition-colors group-hover:text-brassdeep">
-                {p.name}
-              </h3>
+              <div>
+                <h3 className="font-display text-[clamp(1.4rem,3vw,2.4rem)] font-light transition-colors group-hover:text-brassdeep">
+                  {p.name}
+                </h3>
+                {(details(p) || p.map) && (
+                  <p className="mt-1 text-[0.72rem] text-stone">
+                    {details(p)}
+                    {p.map && (
+                      <a
+                        href={p.map}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className={`whitespace-nowrap font-semibold text-brassdeep hover:underline ${details(p) ? 'ml-3' : ''}`}
+                      >
+                        View Map ↗
+                      </a>
+                    )}
+                  </p>
+                )}
+              </div>
               <span className="hidden text-sm text-stone sm:block">
                 {p.location}
                 {p.year ? ` · ${p.year}` : ''}

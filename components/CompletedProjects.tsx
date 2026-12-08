@@ -1,11 +1,8 @@
 'use client';
 
-import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { completedProjects, earlierPlotted, projectLogos } from './data';
+import { completedProjects } from './data';
 import ProjectVisual from './ProjectVisual';
-
-const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
 
 export default function CompletedProjects() {
   return (
@@ -55,73 +52,6 @@ export default function CompletedProjects() {
         <a href="/projects/completed" className="mt-10 inline-block rounded-full bg-ink px-8 py-4 text-[0.75rem] font-bold uppercase tracking-[0.16em] text-ivory transition-transform hover:scale-105">
           View All Completed Projects →
         </a>
-
-        <div className="mt-24">
-          <h3 className="font-display text-3xl font-light">Earlier Residential Plotted Developments</h3>
-          <p className="mt-3 text-sm text-stone">Current prices (2024), per sq. ft.</p>
-
-          {/* Desktop / tablet: table */}
-          <div className="mt-6 hidden overflow-x-auto rounded-2xl border border-line md:block">
-            <table className="w-full min-w-[900px] text-left text-sm">
-              <thead className="bg-ink text-ivory">
-                <tr>
-                  {['Project', 'Location', 'Layout Approved', 'Project Started', 'Acres', 'Current Price / sft', 'Map'].map((h) => (
-                    <th key={h} className="px-5 py-4 text-[0.68rem] font-semibold uppercase tracking-[0.18em]">{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {earlierPlotted.map((p) => (
-                  <tr key={p.name} className="border-t border-line align-middle transition-colors hover:bg-ivory">
-                    <td className="px-5 py-3.5">
-                      <div className="font-medium">{p.name}</div>
-                      {p.lp && <div className="mt-0.5 text-[0.7rem] text-stone">LP No. {p.lp}</div>}
-                    </td>
-                    <td className="px-5 py-3.5 text-stone">{p.location}</td>
-                    <td className="px-5 py-3.5 tabular-nums text-stone">{p.layoutYear}</td>
-                    <td className="px-5 py-3.5 tabular-nums text-stone">
-                      <span className={p.year === 'On-Going' ? 'font-semibold text-brassdeep' : ''}>{p.year}</span>
-                    </td>
-                    <td className="px-5 py-3.5 tabular-nums text-stone">{p.acres ? p.acres : '—'}</td>
-                    <td className="px-5 py-3.5 font-semibold tabular-nums">{inr(p.currentPrice)}</td>
-                    <td className="px-5 py-3.5">
-                      <a href={p.map} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-xs font-semibold text-brassdeep hover:underline">View Map ↗</a>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Mobile: cards */}
-          <div className="mt-6 grid gap-4 md:hidden">
-            {earlierPlotted.map((p) => (
-              <article key={p.name} className="rounded-2xl border border-line bg-ivory p-5">
-                <div className="flex items-center gap-4">
-                  <div>
-                    <h4 className="font-display text-xl">{p.name}</h4>
-                    <p className="text-xs text-stone">{p.location}</p>
-                  </div>
-                </div>
-                <dl className="mt-4 space-y-2 text-sm">
-                  {[
-                    ['Layout Approved', String(p.layoutYear)],
-                    ['Project Started', p.year],
-                    ['Acres', p.acres ? String(p.acres) : '—'],
-                    ['Current Price / sft', inr(p.currentPrice)],
-                    ...(p.lp ? [['LP No.', p.lp]] : []),
-                  ].map(([k, v]) => (
-                    <div key={k} className="flex justify-between gap-4 border-b border-line pb-2">
-                      <dt className="text-stone">{k}</dt>
-                      <dd className="text-right tabular-nums">{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <a href={p.map} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-semibold text-brassdeep">View Map ↗</a>
-              </article>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
