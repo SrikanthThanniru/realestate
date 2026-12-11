@@ -16,6 +16,7 @@ import CompletedProjects from '@/components/CompletedProjects';
 import Gallery from '@/components/Gallery';
 import Contact from '@/components/Contact';
 import FloatingActions from '@/components/FloatingActions';
+import EnquiryPopup from '@/components/EnquiryPopup';
 import EmiCalculator from '@/components/EmiCalculator';
 import ProjectModalProvider from '@/components/ProjectModal';
 
@@ -42,6 +43,7 @@ export default function Page() {
       <ProcessFaq />
       <Contact />
       <FloatingActions />
+      <EnquiryPopup />
     </main>
     </ProjectModalProvider>
   );
