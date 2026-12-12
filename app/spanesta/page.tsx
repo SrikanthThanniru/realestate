@@ -15,7 +15,7 @@ const facts: [string, string][] = [
   ['Layout Area', '21 Acres'],
   ['Total Villas', '222'],
   ['Configuration', '3 BHK'],
-  ['Villa Area', '2,800 sq. ft.'],
+  ['Villa Area', '2,300 sq. ft.'],
 ];
 
 const siteAmenities = [
@@ -30,11 +30,11 @@ const clubAmenities = [
 ];
 
 const villa: [string, string][] = [
-  ['Total Area', '2,800 sq. ft.'],
+  ['Total Area', '2,300 sq. ft.'],
   ['Bedrooms', '3'],
   ['Bathrooms', '3'],
   ['Balcony', 'Yes'],
-  ['Swimming Pool', 'Private, with every villa'],
+  ['Swimming Pool', 'Private, with every villa*'],
 ];
 
 const neighbourhood = [
@@ -70,7 +70,7 @@ export default function SpanestaPage() {
     <main className="bg-paper text-ink">
       <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between bg-ink/70 px-5 py-4 text-ivory backdrop-blur-md sm:px-10">
         <Link href="/#projects" className="text-sm font-semibold uppercase tracking-[0.16em]">← All Projects</Link>
-        <a href="tel:+919885447747" className="text-sm text-brass">+91 98854 47747</a>
+        <a href="tel:+918334833833" className="text-sm text-brass">+91 83348 33833</a>
       </header>
 
       <section className="relative flex min-h-[88svh] items-end bg-ink text-ivory">
@@ -88,9 +88,9 @@ export default function SpanestaPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-20 sm:px-10">
-        <h2 className="font-display text-4xl font-light sm:text-5xl">Luxury 3 BHK Villas with <span className="italic text-brassdeep">Private Swimming Pools</span></h2>
+        <h2 className="font-display text-4xl font-light sm:text-5xl">Luxury 3 BHK Villas with <span className="italic text-brassdeep">Private Swimming Pools<sup className="text-[0.5em]">*</sup></span></h2>
         <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink/75">
-          A 21-acre villa community in Bacharam, featuring 222 individual villas close to the Outer Ring Road and premier shopping malls. Each 3 BHK villa comes with a private swimming pool, spacious interiors and about 40% greenery, with access to community amenities.
+          A 21 Acre Mega villa community in Bacharam, featuring 222 individual villas close to the Outer Ring Road and premier shopping malls. Each 3 BHK villa comes with a private swimming pool*, spacious interiors and about 40% greenery, with access to community amenities.
         </p>
         <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line lg:grid-cols-3">
           {facts.map(([k, v]) => (
@@ -106,7 +106,7 @@ export default function SpanestaPage() {
         <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-10 lg:grid-cols-[1fr_1.3fr] lg:items-center">
           <div>
             <span className="eyebrow">Villa</span>
-            <h2 className="mt-4 font-display text-4xl font-light">Luxury Life Style with Private Swimming Pool</h2>
+            <h2 className="mt-4 font-display text-4xl font-light">Luxury Life Style with Private Swimming Pool<sup className="text-[0.5em]">*</sup></h2>
             <dl className="mt-8 divide-y divide-line border-y border-line">
               {villa.map(([k, v]) => (
                 <div key={k} className="flex justify-between py-3.5">
@@ -150,7 +150,7 @@ export default function SpanestaPage() {
         <div className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-ink p-8 text-ivory sm:p-10">
           <div>
             <p className="font-display text-3xl font-light">Interested in Spanesta?</p>
-            <p className="mt-2 text-ivory/70">Call +91 98854 47747 or send us an enquiry. Details are indicative — confirm with our sales team.</p>
+            <p className="mt-2 text-ivory/70">Call +91 83348 33833 or send us an enquiry. Details are indicative — confirm with our sales team.</p>
           </div>
           <Link href="/#contact" className="rounded-full bg-brass px-7 py-4 text-[0.72rem] font-bold uppercase tracking-[0.16em] text-ink">Make an Enquiry</Link>
         </div>

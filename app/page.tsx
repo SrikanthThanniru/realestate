@@ -35,8 +35,8 @@ export default function Page() {
       <WhatSetsApart />
       <LifestyleAmenities />
       <PaymentPlans />
-      <EmiCalculator />
       <Footprint />
+      <EmiCalculator />
       <CompletedProjects />
       <PortfolioIndex />
       <Gallery />

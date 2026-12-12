@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, MotionValue, useInView, useScroll, useTransform } from 'framer-motion';
+import Image from 'next/image';
 import { stats } from './data';
 
 const text =
-  'A good home starts with the right planning, a well-connected location and spaces that work for everyday life.';
+  'A Good Home Starts With The Right Planning, A Well-Connected Location And Spaces That Work For Everyday Life.';
 const words = text.split(' ');
 
 function Word({ w, p, range }: { w: string; p: MotionValue<number>; range: [number, number] }) {
@@ -43,31 +44,45 @@ export default function Manifesto() {
   return (
     <section id="about" className="bg-paper px-5 py-28 sm:px-8 lg:px-12 lg:py-40">
       <div className="mx-auto max-w-[1300px]">
-        <span className="eyebrow">About Sri Jagathswapna</span>
-        <h2 className="mt-5 max-w-3xl font-display text-[clamp(1.4rem,2.4vw,2rem)] font-normal text-brassdeep">
-          Over a Decade of Building Homes in Hyderabad
-        </h2>
-        <p ref={ref} className="mt-8 font-display text-[clamp(1.7rem,4.2vw,3.6rem)] font-light leading-[1.18] text-ink">
-          {words.map((w, i) => (
-            <Word key={i} w={w} p={scrollYProgress} range={[i / words.length, Math.min(1, (i + 3) / words.length)]} />
-          ))}
-        </p>
+        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+          <div>
+            <span className="eyebrow">About Sri Jagathswapna</span>
+            <h2 className="mt-5 max-w-3xl font-display text-[clamp(1.4rem,2.4vw,2rem)] font-normal text-brassdeep">
+              Over a Decade of Building Homes in Hyderabad
+            </h2>
+            <p ref={ref} className="mt-8 font-display text-[clamp(1.6rem,3vw,2.8rem)] font-light leading-[1.18] text-ink">
+              {words.map((w, i) => (
+                <Word key={i} w={w} p={scrollYProgress} range={[i / words.length, Math.min(1, (i + 3) / words.length)]} />
+              ))}
+            </p>
 
-        <div className="mt-12 grid gap-6 text-stone lg:grid-cols-2 lg:gap-12">
-          <p className="leading-relaxed">
-            For over a decade, Sri Jagathswapna has been developing residential properties across Hyderabad. Our
-            portfolio includes luxury villas, gated communities and residential plotted developments, with projects
-            designed to suit different homeownership needs.
-          </p>
-          <p className="leading-relaxed">
-            We focus on practical layouts, quality construction, open spaces and useful amenities. Whether you are
-            looking for a ready-to-enjoy villa or a plot to build your own home, we offer residential options worth
-            considering.
-          </p>
+            <div className="mt-10 space-y-5 text-stone">
+              <p className="leading-relaxed">
+                For over a decade, Sri Jagathswapna has been developing residential properties across Hyderabad. Our
+                portfolio includes luxury villas, gated communities and residential plotted developments, with projects
+                designed to suit different homeownership needs.
+              </p>
+              <p className="leading-relaxed">
+                We focus on practical layouts, quality construction, open spaces and useful amenities. Whether you are
+                looking for a ready-to-enjoy villa or a plot to build your own home, we offer residential options worth
+                considering.
+              </p>
+            </div>
+            <a href="/about-us" className="mt-10 inline-block rounded-full bg-ink px-8 py-4 text-[0.75rem] font-bold uppercase tracking-[0.16em] text-ivory transition-transform hover:scale-105">
+              Know More About Us →
+            </a>
+          </div>
+
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+            <Image
+              src="/home/about-construction.jpg"
+              alt="Site engineer reviewing construction plans at a Sri Jagathswapna project"
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="object-cover object-[70%_center]"
+            />
+          </div>
         </div>
-        <a href="/about-us" className="mt-10 inline-block rounded-full bg-ink px-8 py-4 text-[0.75rem] font-bold uppercase tracking-[0.16em] text-ivory transition-transform hover:scale-105">
-          Know More About Us →
-        </a>
 
         <div className="mt-24 grid grid-cols-2 gap-y-12 border-t border-line pt-12 lg:grid-cols-4">
           {stats.map((s) => (

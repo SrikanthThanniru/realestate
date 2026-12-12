@@ -11,14 +11,14 @@ export const metadata: Metadata = {
 const P = '/projects/sparkle-haven';
 
 const facts: [string, string][] = [
-  ['Location', 'Aushapur, Ghatkesar'],
+  ['Location', 'Aushapur, Ghatkesar, East Hyderabad'],
   ['Villas', '76'],
   ['Configuration', '4 BHK + Home Theatre'],
   ['Villa Type', 'Triplex · East & West facing'],
   ['Plot Size', '200–237 sq. yds.'],
   ['Built-up Area', '2,760–4,261 sq. ft.'],
   ['Internal Roads', '30 ft. and 40 ft.'],
-  ['Community', 'HMDA Gated Community'],
+  ['Community', 'RERA & HMDA Approved Gated Community'],
 ];
 
 const outdoor: [string, string, string][] = [
@@ -85,11 +85,11 @@ export default function SparkleHavenPage() {
     <main className="bg-paper text-ink">
       <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between bg-ink/70 px-5 py-4 text-ivory backdrop-blur-md sm:px-10">
         <Link href="/#projects" className="text-sm font-semibold uppercase tracking-[0.16em]">← All Projects</Link>
-        <a href="tel:+919885447747" className="text-sm text-brass">+91 98854 47747</a>
+        <a href="tel:+918334833833" className="text-sm text-brass">+91 83348 33833</a>
       </header>
 
       <section className="relative flex min-h-[88svh] items-end bg-ink text-ivory">
-        <Image src={`${P}/hero.webp`} alt="Sparkle Haven villas" fill priority sizes="100vw" className="object-cover opacity-60" />
+        <Image src={`${P}/hero-night.jpg`} alt="Sparkle Haven villas" fill priority sizes="100vw" className="object-cover opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
         <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 pt-32 sm:px-10">
           <span className="eyebrow eyebrow-light">76 Villas · Aushapur, Ghatkesar · 4 BHK Triplex</span>
@@ -199,7 +199,7 @@ export default function SparkleHavenPage() {
         <div className="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-2xl bg-ink p-8 text-ivory sm:p-10">
           <div>
             <p className="font-display text-3xl font-light">Interested in Sparkle Haven?</p>
-            <p className="mt-2 text-ivory/70">Call +91 98854 47747 or enquire about availability for East and West facing villas.</p>
+            <p className="mt-2 text-ivory/70">Call +91 83348 33833 or enquire about availability for East and West facing villas.</p>
           </div>
           <Link href="/#contact" className="rounded-full bg-brass px-7 py-4 text-[0.72rem] font-bold uppercase tracking-[0.16em] text-ink">Enquire Now</Link>
         </div>
