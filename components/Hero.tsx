@@ -32,7 +32,8 @@ export default function Hero() {
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   const mx = useSpring(useMotionValue(900), { stiffness: 90, damping: 20 });
   const my = useSpring(useMotionValue(380), { stiffness: 90, damping: 20 });
-  const spot = useMotionTemplate`radial-gradient(460px circle at ${mx}px ${my}px, rgba(212,162,89,.10), rgba(10,14,19,.28) 80%)`;
+  const spot = useMotionTemplate`radial-gradient(320px circle at ${mx}px ${my}px, rgba(255,238,205,.16), rgba(255,220,160,.06) 45%, rgba(255,220,160,0) 75%)`;
+  const spotOpacity = useSpring(0, { stiffness: 80, damping: 20 });
 
   return (
     <section
@@ -43,31 +44,37 @@ export default function Hero() {
         mx.set(e.clientX - r.left);
         my.set(e.clientY - r.top);
       }}
+      onMouseEnter={() => spotOpacity.set(1)}
+      onMouseLeave={() => spotOpacity.set(0)}
       className="grain relative h-[100svh] min-h-[680px] overflow-hidden bg-ink text-ivory"
     >
       <motion.div style={{ y, scale }} className="absolute inset-0">
-        <Image src="/home/banner.png" alt="A couple looking at villas under construction in a Sri Jagathswapna community" fill priority sizes="100vw" className="object-cover object-[60%_50%]" />
+        <Image src="/home/hero-banner.jpg" alt="A couple looking out over a Sri Jagathswapna villa community" fill priority sizes="100vw" className="object-cover object-[60%_50%] brightness-110 saturate-[1.1]" />
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/60" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent via-45% to-ink/55" />
       <Particles />
-      {/* cursor spotlight: darkens everything except a soft pool of light around the pointer */}
-      <motion.div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block" style={{ background: spot }} />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/45 via-40% to-transparent to-65%" />
+      {/* cursor spotlight: a warm pool of light that brightens the image around the pointer */}
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 hidden mix-blend-screen md:block"
+        style={{ background: spot, opacity: spotOpacity }}
+      />
 
       <motion.div style={{ opacity: fade }} className="relative mx-auto flex h-full max-w-[1500px] flex-col justify-end px-5 pb-10 sm:px-8 lg:px-12">
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease, delay: START }}
-          className="eyebrow eyebrow-light mb-6"
+          className="eyebrow eyebrow-light mb-6 [text-shadow:0_1px_10px_rgba(10,14,19,0.6)]"
         >
           Real Estate Developers in Hyderabad
         </motion.p>
 
-        <h1 className="font-display text-[clamp(2.8rem,8vw,7.5rem)] font-light leading-[0.95] tracking-tight">
+        <h1 className="font-display text-[clamp(2.8rem,8vw,7.5rem)] font-light leading-[0.95] tracking-tight [text-shadow:0_2px_24px_rgba(10,14,19,0.45)]">
           <Line delay={0}>Find a Home</Line>
           <Line delay={0.12}>
-            That <span className="shimmer italic">Feels</span> Right
+            That <span className="shimmer italic [text-shadow:none]">Feels</span> Right
           </Line>
         </h1>
 
@@ -76,7 +83,7 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: START + 0.6 }}
-            className="max-w-xl text-[0.95rem] leading-relaxed text-ivory/75"
+            className="max-w-xl text-[0.95rem] leading-relaxed text-ivory/85"
           >
             Sri Jagathswapna develops villas, gated communities and residential plots across Hyderabad. Our
             projects combine practical layouts, quality construction and amenities that make everyday living

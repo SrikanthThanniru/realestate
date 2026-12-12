@@ -1,9 +1,9 @@
-// Real, verified counters (Sri Jagathswapna Realtors, jagathswapnahyd.com)
+﻿// Real, verified counters (Sri Jagathswapna Realtors, jagathswapnahyd.com)
 export const stats = [
-  { value: 10, suffix: '+', label: 'Years of experience' },
-  { value: 20, suffix: '+', label: 'Total projects' },
-  { value: 3000, suffix: '+', label: 'Units delivered' },
-  { value: 600, suffix: '+', label: 'Total constructions' },
+  { value: 13, suffix: '+', label: 'Years of experience' },
+  { value: 20, suffix: '+', label: 'Projects' },
+  { value: 3000, suffix: '+', label: 'Plots delivered' },
+  { value: 600, suffix: '+', label: 'Units constructed' },
 ];
 
 export type ProjectStatus = 'Completed' | 'On-going' | 'Upcoming';
@@ -23,7 +23,7 @@ export const projects: {
   { name: 'Sparkle Inara', location: 'Aushapur', status: 'Completed', category: 'Villas', year: '2021', priceFrom: '₹4,450/sft', priceNow: '₹7,000/sft' },
   { name: 'Sparrows Flivora', location: 'Bandaraviryala', status: 'Completed', category: 'Villas', year: '2021', priceFrom: '₹15,500/sft', priceNow: '₹22,000/sft' },
   { name: 'Spalena', location: 'Bandaraviryala', status: 'Completed', category: 'Villas', year: '2023', priceFrom: '₹16,500/sft', priceNow: '₹22,000/sft' },
-  { name: 'Sparkle Haven', location: 'Aushapur', status: 'Upcoming', category: 'Villas' },
+  { name: 'Sparkle Haven', location: 'Aushapur', status: 'On-going', category: 'Villas' },
   { name: 'Spanesta', location: 'Bacharam', status: 'On-going', category: 'Villas', priceNow: '₹7,099/sft' },
   { name: 'Spalena WavOn', location: 'Bandaraviryala', status: 'On-going', category: 'Villas', priceFrom: '₹18,500/sft', priceNow: '₹22,000/sft' },
   { name: 'Sparrows Vipasa', location: 'Aushapur', status: 'Upcoming', category: 'Villas' },
@@ -105,7 +105,7 @@ export const navLinks = [
 export const featuredDetails = [
   {
     name: 'Sparkle Haven',
-    tagline: '4 BHK Triplex Villas in Aushapur, Hyderabad',
+    tagline: 'Luxury Gated Community 4 BHK With Home Theatre - Facing Warangal National Highway',
     summary:
       'A gated villa community in Aushapur, offering spacious 4 BHK triplex villas with home theatres. With east- and west-facing options, landscaped gardens and dedicated recreational spaces.',
     specs: [
@@ -128,14 +128,14 @@ export const featuredDetails = [
   },
   {
     name: 'Spanesta',
-    tagline: 'Luxury 3 BHK Villas with Private Swimming Pools in Bacharam',
+    tagline: '21 Acres Mega Villa Community 500 Mts from ORR Service Road',
     summary:
       'A 21-acre villa community in Bacharam, featuring 222 individual villas. Each 3 BHK villa comes with a private swimming pool, spacious interiors and access to community amenities.',
     specs: [
       ['Location', 'Bacharam, East Hyderabad'],
       ['Project Area', '21 Acres'],
       ['Total Villas', '222'],
-      ['Configuration', '3 BHK · 2,800 sq. ft.'],
+      ['Configuration', '3 BHK · 2,300 sq. ft.'],
       ['Private Pool', 'Every Villa'],
     ] as [string, string][],
     amenities:
@@ -173,10 +173,10 @@ export const lifestyle = [
 ];
 
 export const paymentBenefits = [
-  { big: '100%', t: 'Transparent Transactions', d: 'Documented payment channels for clear and transparent property transactions.' },
-  { big: '25%', t: 'Down Payment', d: 'An initial payment option to help eligible buyers plan their purchase.' },
-  { big: '75%', t: 'Bank Loan', pre: 'Up to', d: 'Home loan financing options subject to lender approval and buyer eligibility.' },
-  { big: '18', t: 'Months EMI Paid by Builder', d: 'Eligible bookings may qualify for builder-supported EMI payments for 18 months under the applicable offer.' },
+  { big: '100', t: 'Transparent Transactions', d: 'Documented payment channels for clear and transparent property transactions.' },
+  { big: '25', t: 'Down Payment', d: 'An initial payment option to help eligible buyers plan their purchase.' },
+  { big: '75', t: 'Bank Loan', pre: 'Up to', d: 'Home loan financing options subject to lender approval and buyer eligibility.' },
+  { big: '100', t: 'Flexible Payments', d: 'Payment schedules planned around each customer’s feasibility, so you can pay in a way that works for you.' },
 ];
 
 export const locationCards = [

@@ -3,7 +3,15 @@
 import { useRef } from 'react';
 import { motion, useAnimationFrame, useMotionValue, useScroll, useSpring, useTransform, useVelocity } from 'framer-motion';
 
-const items = ['Gated Villas', 'Open Plots', 'Aushapur', 'Peerzadiguda', 'Bacharam', 'Bandaraviryala', 'Since 2015'];
+const items: { name: string; note?: string }[] = [
+  { name: 'Gated Community Villas' },
+  { name: 'Open Plots' },
+  { name: 'Bacharam', note: 'Ghatkesar ORR Exit 9' },
+  { name: 'Bandaraviryala', note: 'Gowrelly ORR Exit 10' },
+  { name: 'Aushapur', note: 'Warangal Highway' },
+  { name: 'Peerzadiguda', note: 'Uppal' },
+  { name: 'Since 13 Years' },
+];
 
 /** Auto-scrolling marquee that speeds up, reverses and skews with page scroll velocity. */
 export default function Ribbon() {
@@ -32,7 +40,14 @@ export default function Ribbon() {
   const set = (k: string) =>
     row.map((t, i) => (
       <span key={k + i} className="flex items-center gap-12 pr-12">
-        <span className={i % 2 ? 'outline-text' : ''}>{t}</span>
+        <span className="flex items-baseline gap-5">
+          <span className={i % 2 ? 'outline-text' : ''}>{t.name}</span>
+          {t.note && (
+            <span className="border-l border-brass/50 pl-5 font-sans text-[clamp(0.6rem,0.9vw,0.8rem)] font-semibold uppercase tracking-[0.22em] text-brass">
+              {t.note}
+            </span>
+          )}
+        </span>
         <span className="text-brass">✦</span>
       </span>
     ));

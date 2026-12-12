@@ -23,10 +23,10 @@ function Card({ f, i }: { f: (typeof featured)[number]; i: number }) {
       data-cursor
       data-label="View"
       className="group relative flex h-[calc(100svh-11.5rem)] max-h-[700px] min-h-[500px] flex-col w-[min(86vw,580px)] shrink-0 cursor-pointer snap-center overflow-hidden rounded-[1.75rem] border border-white/10 bg-night lg:w-[min(38vw,580px)]">
-      <div className="relative h-[36%] shrink-0 overflow-hidden">
+      <div className="relative min-h-[120px] flex-1 overflow-hidden">
         <ProjectVisual name={f.name} sizes="(min-width:1024px) 38vw, 86vw" className="transition-transform duration-[1400ms] ease-smooth group-hover:scale-105" />
       </div>
-      <div className="flex min-h-0 flex-1 flex-col p-6 text-ivory">
+      <div className="flex shrink-0 flex-col p-6 text-ivory">
         <p className="text-[0.7rem] uppercase tracking-[0.2em] text-brass">{f.tagline}</p>
         <h3 className="mt-1.5 font-display text-3xl font-light">{f.name}</h3>
         <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ivory/70">{f.summary}</p>
@@ -38,7 +38,7 @@ function Card({ f, i }: { f: (typeof featured)[number]; i: number }) {
             </div>
           ))}
         </dl>
-        <span className="mt-auto inline-block pt-3 font-semibold text-brass transition-transform duration-300 group-hover:translate-x-1">
+        <span className="mt-4 inline-block font-semibold text-brass transition-transform duration-300 group-hover:translate-x-1">
           {f.cta} →
         </span>
       </div>

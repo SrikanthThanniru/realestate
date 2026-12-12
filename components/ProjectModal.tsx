@@ -32,7 +32,7 @@ function Modal({ p, onClose }: { p: P; onClose: () => void }) {
     ['Status', p.status],
     ...(p.year ? ([['Delivered', p.year]] as [string, string][]) : []),
     ...(p.priceFrom ? ([['Launch price', p.priceFrom]] as [string, string][]) : []),
-    ['Current price', p.priceNow ?? 'Launching soon'],
+    ['Current price', p.priceNow ?? (p.status === 'Upcoming' ? 'Launching soon' : 'Price on request')],
   ];
 
   return (

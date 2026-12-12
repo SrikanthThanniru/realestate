@@ -158,7 +158,7 @@ export default function PortfolioIndex() {
                     <b className="font-semibold">{p.priceNow}</b>
                   </>
                 ) : (
-                  <span className="italic text-stone">Launching soon</span>
+                  <span className="italic text-stone">{p.status === 'Upcoming' ? 'Launching soon' : 'Price on request'}</span>
                 )}
               </span>
               <span
@@ -170,7 +170,7 @@ export default function PortfolioIndex() {
               </span>
               <span className="col-start-2 col-end-4 text-xs text-stone sm:hidden">
                 {p.location}
-                {p.year ? ` · ${p.year}` : ''} · {p.priceNow ?? 'Launching soon'}
+                {p.year ? ` · ${p.year}` : ''} · {p.priceNow ?? (p.status === 'Upcoming' ? 'Launching soon' : 'Price on request')}
               </span>
             </li>
           ))}

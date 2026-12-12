@@ -28,7 +28,7 @@ export default function PaymentPlans() {
               {b.pre && <p className="text-[0.68rem] uppercase tracking-[0.2em] text-stone">{b.pre}</p>}
               <p className="font-display text-[clamp(3rem,5vw,4.5rem)] font-light leading-none">
                 {b.big}
-                {b.big !== '18' && <span className="text-brassdeep">%</span>}
+                <span className="text-brassdeep">%</span>
               </p>
               <h3 className="mt-4 font-display text-xl font-light">{b.t}</h3>
               <p className="mt-2 text-sm leading-relaxed text-stone">{b.d}</p>
