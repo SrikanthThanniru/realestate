@@ -10,7 +10,7 @@ const items: { name: string; note?: string }[] = [
   { name: 'Bandaraviryala', note: 'Gowrelly ORR Exit 10' },
   { name: 'Aushapur', note: 'Warangal Highway' },
   { name: 'Peerzadiguda', note: 'Uppal' },
-  { name: 'Since 13 Years' },
+  { name: 'Since 14 Years' },
 ];
 
 /** Auto-scrolling marquee that speeds up, reverses and skews with page scroll velocity. */

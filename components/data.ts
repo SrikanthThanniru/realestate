@@ -1,6 +1,6 @@
 ﻿// Real, verified counters (Sri Jagathswapna Realtors, jagathswapnahyd.com)
 export const stats = [
-  { value: 13, suffix: '+', label: 'Years of experience' },
+  { value: 14, suffix: '+', label: 'Years of experience' },
   { value: 20, suffix: '+', label: 'Projects' },
   { value: 3000, suffix: '+', label: 'Plots delivered' },
   { value: 600, suffix: '+', label: 'Units constructed' },

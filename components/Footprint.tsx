@@ -1,11 +1,22 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import { locations, projects, nearby, locationCards } from './data';
 
 const pts = locations;
-const embed = (lat: number, lng: number) => `https://www.google.com/maps?q=${lat},${lng}&z=14&hl=en&output=embed`;
+
+// Clickable hotspots over /home/locations-map.jpg (1600×903). x/y/w/h are
+// percentages of the image and cover each pin plus its label.
+const mapPins = [
+  { name: 'Habsiguda Corporate Office', url: 'https://maps.app.goo.gl/kTVKXpLwgFAre2nw6', x: 0, y: 12.2, w: 29.4, h: 73.1 },
+  { name: 'Sparkle Castle, Aushapur', url: 'https://maps.app.goo.gl/KdrRE45qsjrXwtgh7', x: 34.1, y: 31.6, w: 10.8, h: 23.4 },
+  { name: 'Spanzilla, Parvathipur', url: 'https://maps.app.goo.gl/Yddk9KBHGAfVpEFN9', x: 56.25, y: 25.7, w: 7.9, h: 20.1 },
+  { name: 'Spanesta, Bacharam', url: 'https://maps.app.goo.gl/AwgBX9daiCuAMtT97', x: 45.5, y: 55.1, w: 10.75, h: 30.8 },
+  { name: 'Sparkle Inara, Aushapur', url: 'https://maps.app.goo.gl/KdrRE45qsjrXwtgh7', x: 70, y: 46.3, w: 10.75, h: 27.2 },
+  { name: 'Haven, Aushapur', url: 'https://maps.app.goo.gl/on1KRkMLBSVaF9eX6', x: 89.9, y: 37.2, w: 9.35, h: 25.9 },
+];
 
 export default function Footprint() {
   const [active, setActive] = useState(pts[0].name);
@@ -17,9 +28,36 @@ export default function Footprint() {
         <div className="rounded-[2rem] border border-white/10 bg-night p-2 sm:p-3">
           <p className="flex items-center gap-2 px-3 pt-3 text-xs text-ivory/60 sm:px-4">
             <span aria-hidden className="text-brass">📍</span>
-            Select a location below to view it on the map
+            Tap a pin on the map to get directions in Google Maps
           </p>
-          <div className="flex flex-wrap gap-2 p-2 sm:p-3" role="tablist" aria-label="Project locations">
+          <div className="p-2 sm:p-3">
+            <div className="relative aspect-[1600/903] w-full overflow-hidden rounded-[1.5rem] bg-ink">
+              <Image
+                src="/home/locations-map.jpg"
+                alt="Sri Jagathswapna project locations across Hyderabad: Habsiguda corporate office, Sparkle Castle, Spanzilla, Spanesta, Sparkle Inara and Haven"
+                fill
+                sizes="(min-width: 1024px) 720px, 100vw"
+                className="object-contain"
+              />
+              {mapPins.map((pin) => (
+                <a
+                  key={pin.name}
+                  href={pin.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Get directions to ${pin.name} in Google Maps`}
+                  title={`Navigate to ${pin.name}`}
+                  style={{ left: `${pin.x}%`, top: `${pin.y}%`, width: `${pin.w}%`, height: `${pin.h}%` }}
+                  className="group absolute rounded-2xl outline-none transition duration-300 hover:bg-white/10 hover:ring-2 hover:ring-brass/80 focus-visible:bg-white/10 focus-visible:ring-2 focus-visible:ring-brass"
+                >
+                  <span className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink/90 px-3 py-1 text-[0.65rem] font-semibold tracking-wide text-brass opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    Navigate ↗
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2 px-2 pb-2 sm:px-3 sm:pb-3" role="tablist" aria-label="Project locations">
             {pts.map((p) => (
               <button
                 key={p.name}
@@ -33,25 +71,6 @@ export default function Footprint() {
                 {p.name}
               </button>
             ))}
-          </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-ink sm:aspect-[16/11]">
-            <iframe
-              key={sel.name}
-              title={`Map of ${sel.name}`}
-              src={embed(sel.lat, sel.lng)}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 h-full w-full border-0"
-              allowFullScreen
-            />
-          </div>
-          <div className="flex items-center justify-between gap-4 px-3 py-3 text-xs text-ivory/55">
-            <span>
-              Showing <b className="font-semibold text-ivory">{sel.name}</b> · {sel.projectNames.length} project{sel.projectNames.length > 1 ? 's' : ''}
-            </span>
-            <a href={sel.mapsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-brass">
-              Open in Google Maps ↗
-            </a>
           </div>
         </div>
 
