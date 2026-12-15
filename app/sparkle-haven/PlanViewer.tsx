@@ -6,6 +6,16 @@ import Image from 'next/image';
 const facings = ['east', 'west'] as const;
 const floors = ['ground', 'first', 'second'] as const;
 
+// Pixel size of each plan image (width, height).
+const size: Record<string, [number, number]> = {
+  'east-ground': [1377, 768],
+  'east-first': [1377, 768],
+  'east-second': [1377, 768],
+  'west-ground': [1376, 768],
+  'west-first': [1296, 832],
+  'west-second': [1376, 768],
+};
+
 export default function PlanViewer() {
   const [facing, setFacing] = useState<(typeof facings)[number]>('east');
   const [floor, setFloor] = useState<(typeof floors)[number]>('ground');
@@ -27,14 +37,19 @@ export default function PlanViewer() {
           </button>
         ))}
       </div>
-      <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-2xl bg-white">
+      <div className="mt-6 bg-ivory">
+        {/* Each plan sets its own height from its natural size, so no empty bands appear around it.
+            The original file is served as-is (unoptimized) so it stays sharp instead of being recompressed.
+            mix-blend-multiply turns the plans' white background into the section's ivory. The ivory is
+            painted on this wrapper too, so the blend has it to mix with even when an ancestor isolates it. */}
         <Image
           key={`${facing}-${floor}`}
           src={`/projects/sparkle-haven/plan-${facing}-${floor}.webp`}
           alt={`Haven ${facing}, ${floor} floor, 4 BHK`}
-          fill
-          sizes="(min-width:1024px) 70vw, 100vw"
-          className="object-contain p-2"
+          width={size[`${facing}-${floor}`][0]}
+          height={size[`${facing}-${floor}`][1]}
+          unoptimized
+          className="block h-auto w-full mix-blend-multiply brightness-105"
         />
       </div>
     </div>
