@@ -2,8 +2,8 @@
 export const stats = [
   { value: 14, suffix: '+', label: 'Years of experience' },
   { value: 20, suffix: '+', label: 'Projects' },
-  { value: 3000, suffix: '+', label: 'Plots delivered' },
   { value: 600, suffix: '+', label: 'Units constructed' },
+  { value: 3000, suffix: '+', label: 'Plots delivered' },
 ];
 
 export type ProjectStatus = 'Completed' | 'On-going' | 'Upcoming';
@@ -175,7 +175,7 @@ export const lifestyle = [
 export const paymentBenefits = [
   { big: '100', t: 'Transparent Transactions', d: 'Documented payment channels for clear and transparent property transactions.' },
   { big: '25', t: 'Down Payment', d: 'An initial payment option to help eligible buyers plan their purchase.' },
-  { big: '75', t: 'Bank Loan', pre: 'Up to', d: 'Home loan financing options subject to lender approval and buyer eligibility.' },
+  { big: '75', t: 'Bank Loan', pre: 'Up to', d: 'Easy Home Loan Financing Available | EMI up to 20 Years | Subject to Buyer Eligibility and Lender Approval*' },
   { big: '100', t: 'Flexible Payments', d: 'Payment schedules planned around each customer’s feasibility, so you can pay in a way that works for you.' },
 ];
 
@@ -217,12 +217,12 @@ export const earlierPlotted: EarlierProject[] = [
 // ---- Project media (supplied by the client; nothing here is a placeholder) ----
 export const projectLogos: Record<string, string> = {
   Spanesta: '/logos/spanesta.png',
-  'Sparkle Haven': '/logos/sparkle-haven.png',
+  'Sparkle Haven': '/logos/sparkle-haven-logo.png',
   'Spalena WavOn': '/logos/spalena-wavon.png',
   Spalena: '/logos/spalena.png',
   Spanzilla: '/logos/spanzilla.png',
   'Sparkle Castle': '/logos/sparkle-castle.png',
-  'Sparkle Inara': '/logos/sparkle-inara.png',
+  'Sparkle Inara': '/logos/sparkle-inara-logo.png',
   'Sparrows Flivora': '/logos/sparrows-flivora.png',
   'Sparrows Vipasa': '/logos/sparrows-vipasa.png',
   Sparrows: '/logos/sparrows.png',
@@ -237,7 +237,6 @@ export const projectLogos: Record<string, string> = {
 };
 
 export const projectPhotos: Record<string, string[]> = {
-  'Sparkle Inara': ['/projects/sparkle-inara/villas.jpg', '/projects/sparkle-inara/gate.jpg'],
   'Sparrows Flivora': ['/projects/sparrows-flivora/site.jpg'],
   Sparrows: ['/projects/sparrows/site.jpg'],
   Spalena: ['/projects/spalena/entrance.jpg'],

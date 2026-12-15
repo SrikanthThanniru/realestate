@@ -30,8 +30,8 @@ export default function Page() {
       <Hero />
       <Ribbon />
       <Manifesto />
-      <Testimonials />
       <ProjectsPinned />
+      <Testimonials />
       <WhatSetsApart />
       <LifestyleAmenities />
       <PaymentPlans />
