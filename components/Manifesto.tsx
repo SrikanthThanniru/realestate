@@ -73,13 +73,13 @@ export default function Manifesto() {
             </a>
           </div>
 
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+          <div className="relative aspect-[1616/1296] overflow-hidden rounded-2xl">
             <Image
-              src="/home/about-construction.jpg"
-              alt="Site engineer reviewing construction plans at a Sri Jagathswapna project"
+              src="/home/about-engineering.jpg"
+              alt="Sri Jagathswapna construction and infrastructure work: villa structures, drainage, roads, reinforcement and site engineers"
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover object-[70%_center]"
+              className="object-cover"
             />
           </div>
         </div>
